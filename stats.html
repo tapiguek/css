@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nim E-Sport - Statistiques</title>
+  <link rel="stylesheet" href="css/stats.css">
+</head>
+<body>
+  <div class="barre">
+    <b>NIM E-SPORT</b>
+    <button id="ong-resultat">Résultat</button>
+    <button id="ong-stats">Statistiques</button>
+    <button id="ong-replay">Replay</button>
+  </div>
+
+  <div class="page">
+    <p>
+      <button class="clair" id="exemple">Voir un exemple</button>
+      Importer une partie (.json ou .csv) : <input type="file" id="fichier" accept=".json,.csv">
+    </p>
+    <p id="message"></p>
+
+    <div id="resultat">
+      <h1>Résultat de la partie</h1>
+      <div id="res-contenu">Aucune partie pour le moment.</div>
+    </div>
+
+    <div id="stats">
+      <h1>Statistiques</h1>
+      <p>Joueur : <input type="text" id="pseudo"> <button id="voir">Afficher</button></p>
+      <div id="cartes"></div>
+      <div class="carte large">
+        <h2>Évolution du score</h2>
+        <canvas id="courbe" width="700" height="240"></canvas>
+      </div>
+    </div>
+
+    <div id="replay">
+      <h1>Replay d'une partie</h1>
+      <div id="rep-contenu">Joue ou importe une partie pour la revoir.</div>
+    </div>
+  </div>
+  <script src="js/stats.js"></script>
+</body>
+</html>

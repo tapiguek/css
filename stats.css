@@ -1,0 +1,44 @@
+body { margin: 0; background-color: white; color: #0a1f44; font-family: Arial, sans-serif; }
+.barre { background-color: #0a1f44; color: white; padding: 12px 20px; }
+.barre b { margin-right: 30px; }
+.barre button { background-color: #0a1f44; }
+.page { width: 90%; max-width: 800px; margin: auto; }
+button { background-color: #0d5bd7; color: white; border: none; border-radius: 4px; padding: 8px 14px; cursor: pointer; }
+.clair { background-color: #eaf2ff; color: #0d5bd7; }
+input[type=text] { border: 1px solid #b9d0f5; padding: 7px; }
+.carte { display: inline-block; vertical-align: top; width: 200px; margin: 0 12px 12px 0; padding: 14px; border: 1px solid #d6e4fb; border-radius: 6px; }
+.large { display: block; width: auto; }
+.chiffre { font-size: 30px; font-weight: bold; color: #0d5bd7; }
+.bandeau { background-color: #eaf2ff; border-left: 6px solid #0d5bd7; padding: 14px; font-size: 20px; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+td, th { border-bottom: 1px solid #d6e4fb; padding: 9px; text-align: left; }
+.baton { display: inline-block; width: 8px; height: 34px; margin-right: 7px; background-color: #0d5bd7; border-radius: 3px; }
+.vide { background-color: #dbe7fb; }
+.retire { background-color: white; border: 1px dashed #0d5bd7; width: 6px; height: 32px; }
+canvas { max-width: 100%; }
+
+/* ===== Animations ===== */
+button { transition: 0.2s; position: relative; }
+button:hover { background-color: #0a3f94; color: white; transform: translateY(-2px); box-shadow: 0 5px 10px #b9d0f5; }
+button:active { transform: scale(0.94); }
+.barre button:hover { background-color: #1b3a70; box-shadow: none; }
+.barre button.actif { background-color: white; color: #0a1f44; }
+.carte { transition: 0.25s; }
+.carte:hover { transform: translateY(-6px); background-color: #eaf2ff; border-color: #0d5bd7; box-shadow: 0 8px 16px #d6e4fb; }
+tr { transition: 0.2s; }
+tr:hover td, .rangee:hover { background-color: #dbe7fb; }
+tr.choisi td, .rangee.choisi { background-color: #b9d0f5; }
+.rangee { padding: 6px 10px; margin: 6px 0; border-radius: 6px; cursor: pointer; transition: 0.2s; }
+.baton { transition: 0.2s; animation: pousse 0.4s; }
+.baton:hover { transform: translateY(-6px) rotate(8deg); }
+.retire { animation: tombe 0.9s; }
+#resultat, #stats, #replay { animation: entre 0.4s; }
+.bandeau { animation: entre 0.5s; }
+.badge { display: inline-block; margin: 0 8px 12px 0; padding: 8px 14px; border: 1px solid #0d5bd7; border-radius: 20px; color: #0d5bd7; transition: 0.2s; }
+.badge:hover { background-color: #0d5bd7; color: white; transform: scale(1.08); }
+.ferme, .ferme:hover { border: 1px dashed #b9d0f5; background-color: white; color: #8aa0c4; }
+.pluie { position: fixed; top: -40px; width: 7px; height: 30px; background-color: #0d5bd7; border-radius: 3px; pointer-events: none; animation: chute 2s ease-in forwards; }
+@keyframes pousse { from { transform: scaleY(0); } }
+@keyframes entre { from { opacity: 0; transform: translateY(12px); } }
+@keyframes tombe { from { background-color: #0d5bd7; transform: translateY(-20px) rotate(-25deg); } }
+@keyframes chute { to { top: 100%; transform: rotate(540deg); } }
